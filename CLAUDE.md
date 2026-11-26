@@ -43,7 +43,6 @@ Architecture statique-first.
 
 - Accueil
 - À propos
-- Contact
 - Mentions légales
 - Politique de confidentialité
 

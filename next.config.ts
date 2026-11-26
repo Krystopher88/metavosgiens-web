@@ -41,8 +41,11 @@ const nextConfig: NextConfig = {
   // Temporary (307): the campaign is time-limited.
   // /bonjour is printed on business cards and flyers (QR code) and lands on the home page, so it
   // must outlive the campaign: it is the one short address that is not removed at its end.
+  // /contact was a second copy of the home page contact form, linked from nowhere: it now
+  // sends visitors and the search engines to the form on the home page (permanent, 308).
   async redirects() {
     return [
+      { source: "/contact", destination: "/#contact", permanent: true },
       { source: "/offert", destination: "/site-offert?src=tt", permanent: false },
       { source: "/offert-fb", destination: "/site-offert?src=fb", permanent: false },
       { source: "/offert-li", destination: "/site-offert?src=li", permanent: false },
