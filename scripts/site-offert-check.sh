@@ -156,7 +156,7 @@ o06() {
 # O07 : le lien du pied de page est sur les autres pages, pas sur la page de l'offre.
 o07() {
   local path
-  for path in "/" "/contact" "/a-propos"; do
+  for path in "/" "/a-propos"; do
     fetch "$path" | grep -q 'href="/site-offert?src=site"' || return 1
   done
   [ "$(status "$PAGE")" = "200" ] || return 1
@@ -425,7 +425,7 @@ o15() {
 import os, re, sys, urllib.request
 
 hrefs = ["/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]
-for path in ["/", "/contact", "/a-propos", "/site-offert"]:
+for path in ["/", "/a-propos", "/site-offert"]:
     try:
         page = urllib.request.urlopen(os.environ["BASE"] + path, timeout=20).read().decode("utf-8")
     except Exception:
@@ -475,7 +475,7 @@ class Anchors(HTMLParser):
             self.links.append((self._current[0], " ".join(self._current[1].split())))
             self._current = None
 
-for path in ["/", "/contact", "/site-offert"]:
+for path in ["/", "/site-offert"]:
     try:
         page = urllib.request.urlopen(os.environ["BASE"] + path, timeout=20).read().decode("utf-8")
     except Exception:
@@ -492,7 +492,8 @@ for path in ["/", "/contact", "/site-offert"]:
         if href not in found:
             sys.exit(1)
         attrs, text = found[href]
-        if text != label or attrs.get("target") != "_blank" or "noopener" not in (attrs.get("rel") or ""):
+        # Depuis la refonte du pied de page (2026-11-26), les réseaux sont des icônes : le nom est dans aria-label.
+        if (attrs.get("aria-label") or text) != label or attrs.get("target") != "_blank" or "noopener" not in (attrs.get("rel") or ""):
             sys.exit(1)
     linkedin = [a for a, t in parser.links if "linkedin.com" in (a.get("href") or "")]
     if len(linkedin) != 1:
@@ -531,7 +532,7 @@ check O03 "noindex et absente de sitemap.xml" o03
 check O04 "aucun nous, notre, nos (page), aucun on inclusif (main), aucun tiret cadratin (texte et attributs)" o04
 check O05 "aucun terme proscrit ni nom de technologie dans le main (n8n, IA, intelligence artificielle)" o05
 check O06 "en-tête et pied de page du site (navigation, coordonnées, liens légaux), sans « Parler de mon besoin »" o06
-check O07 "lien du pied de page vers /site-offert?src=site sur /, /contact, /a-propos et pas sur /site-offert" o07
+check O07 "lien du pied de page vers /site-offert?src=site sur /, /a-propos et pas sur /site-offert" o07
 check O08 "formulaire : champs, listes natives, case de consentement, piège, champ caché src=direct, bouton, lien de confidentialité en nouvel onglet" o08
 check O09 "og:image en /site-offert/opengraph-image : 200, image/png, 1200 par 630" o09
 check O10 "passages remplacés par la voix « je » présents dans le main, cinq questions dans la FAQ" o10

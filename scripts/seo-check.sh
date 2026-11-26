@@ -21,7 +21,7 @@ set -uo pipefail
 BASE="${1:-https://metavosgiens.com}"
 PROD="https://metavosgiens.com"
 SERVICE_PAGES=("/creation-site-internet" "/automatisation" "/intelligence-artificielle" "/outils-metier")
-PAGES=("" "/a-propos" "/contact" "/mentions-legales" "/politique-confidentialite" "${SERVICE_PAGES[@]}")
+PAGES=("" "/a-propos" "/mentions-legales" "/politique-confidentialite" "${SERVICE_PAGES[@]}")
 FAILED=0
 
 fetch() { curl -s --max-time 20 "$BASE$1"; }
@@ -135,7 +135,7 @@ c07() {
 c08() {
   local xml
   xml="$(fetch "/sitemap.xml")"
-  [ "$(printf '%s' "$xml" | count '<loc>')" = "9" ] || return 1
+  [ "$(printf '%s' "$xml" | count '<loc>')" = "10" ] || return 1
   [ "$(printf '%s' "$xml" | count '<changefreq>')" = "0" ] || return 1
   [ "$(printf '%s' "$xml" | count '<priority>')" = "0" ] || return 1
   [ "$(printf '%s' "$xml" | count '<lastmod>')" = "0" ]
@@ -143,7 +143,7 @@ c08() {
 
 c09() {
   local path html
-  for path in "/" "/a-propos" "/contact"; do
+  for path in "/" "/a-propos"; do
     html="$(fetch "$path")"
     printf '%s' "$html" | grep -q 'href="tel:+33749258341"' || return 1
     printf '%s' "$html" | grep -q '📞' && return 1
@@ -201,7 +201,7 @@ c12() {
 import html, os, re, sys, urllib.request
 
 base = os.environ["BASE"]
-paths = ["/", "/a-propos", "/contact", "/mentions-legales", "/politique-confidentialite", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]
+paths = ["/", "/a-propos", "/mentions-legales", "/politique-confidentialite", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]
 titles = []
 for path in paths:
     page = urllib.request.urlopen(base + path, timeout=20).read().decode("utf-8")
@@ -260,7 +260,7 @@ import os, re, sys, urllib.request
 base = os.environ["BASE"]
 banned = re.compile(r"numérique|digital|SaaS|workflow|middleware|framework|\bAPI\b|\bagents?\b|architecture|\bpayants?\b|freelance|portfolio|\bCV\b|curriculum", re.I)
 strict = re.compile(r"\bRAG\b|KrystLab|KrystDev|KiaraOS|KrystOS|Symfony|\bPHP\b")
-for path in ["/", "/a-propos", "/contact", "/mentions-legales", "/politique-confidentialite", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
+for path in ["/", "/a-propos", "/mentions-legales", "/politique-confidentialite", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
     page = urllib.request.urlopen(base + path, timeout=20).read().decode("utf-8")
     attrs = " ".join(re.findall(r'(?:content|alt|aria-label|title)="([^"]*)"', page))
     page = re.sub(r"<script\b.*?</script>|<style\b.*?</style>", " ", page, flags=re.S)
@@ -284,7 +284,7 @@ SOCIAL_ACCOUNTS = [
 GOOGLE_PROFILE = "https://maps.app.goo.gl/BpN9RhzAXTLFmUZF6"
 page = urllib.request.urlopen(base + "/", timeout=20).read().decode("utf-8")
 blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
-for path in ["/", "/a-propos", "/contact", "/mentions-legales", "/politique-confidentialite", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
+for path in ["/", "/a-propos", "/mentions-legales", "/politique-confidentialite", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
     html_page = urllib.request.urlopen(base + path, timeout=20).read().decode("utf-8")
     # Depuis le 2026-10-16, les comptes de l'agence sont liés dans le pied de page (décision de Christopher) :
     # ces trois adresses exactes sont admises dans le HTML ; toute autre mention d'Instagram ou de Facebook
@@ -324,10 +324,8 @@ PY
 }
 
 c18() {
-  local contact
-  contact="$(fetch "/contact")"
-  printf '%s' "$contact" | main_text | grep -q '13 rue du Creux Challot' || return 1
-  printf '%s' "$contact" | grep -q 'href="/a-propos#methode"' || return 1
+  # L'adresse postale est dans le pied de page de la home (la page /contact n'existe plus).
+  fetch "/" | grep -q '13 rue du Creux Challot' || return 1
   fetch "/mentions-legales" | main_text | grep -q '07 49 25 83 41'
 }
 
@@ -338,7 +336,7 @@ import html, json, os, re, sys, urllib.request
 base = os.environ["BASE"]
 plural = re.compile(r"\b(nous|notre|nos)\b", re.I)
 inclusive_on = re.compile(r"\bon\b", re.I)
-for path in ["/", "/a-propos", "/contact", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
+for path in ["/", "/a-propos", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
     page = urllib.request.urlopen(base + path, timeout=20).read().decode("utf-8")
     main = re.search(r"<main\b[^>]*>(.*?)</main>", page, re.S).group(1)
     main = re.sub(r"<script\b.*?</script>", " ", main, flags=re.S)
@@ -412,7 +410,7 @@ towns = re.compile(
     r"|Saint-Dié|Belfort|Lunéville|Metz|Gérardmer|Verdun|Bar-le-Duc|Darney|Saint-Dizier|Gray\b|Longwy"
     r"|Strasbourg|Colmar|Mulhouse|Dijon|Troyes|Reims|Luxeuil|Pont-à-Mousson|Commercy|Thionville"
 )
-for path in ["/", "/a-propos", "/contact", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
+for path in ["/", "/a-propos", "/creation-site-internet", "/automatisation", "/intelligence-artificielle", "/outils-metier"]:
     text = main_text(path)
     if towns.search(text):
         sys.exit(1)
@@ -460,12 +458,25 @@ for path, (keyword, other) in pages.items():
     # Règle projet : aucun prix, délai, pourcentage ni nombre inventé. Seuls les numéros 01 à 04
     # des étapes et le numéro de téléphone sont admis ; un chiffre réel et mesuré se relâchera ici,
     # en connaissance de cause.
-    allowed = re.sub(r"\b0[1-4]\b", " ", text.replace("07 49 25 83 41", " "))
-    if re.search(r"€|euros?\b|%", text) or re.search(r"\d", allowed):
+    # Exception depuis le 2026-11-26 : le bloc « Mes tarifs » affiche les prix réels validés
+    # (lib/pricing.ts, docs/TARIFICATION.md). Il est retiré du texte pour ce seul contrôle ;
+    # tout autre chiffre sur la page reste interdit.
+    main_without_prices = re.sub(
+        r"<section\b(?:(?!</section>).)*?Mes tarifs.*?</section>", " ", main, flags=re.S
+    )
+    body_without_prices = re.sub(r"<script\b.*?</script>", " ", main_without_prices, flags=re.S)
+    text_without_prices = re.sub(
+        r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", body_without_prices))
+    )
+    # Les prix cités en phrase (FAQ) restent admis sous la forme « à partir de N € », lue depuis
+    # lib/pricing.ts : toute autre forme de chiffre est refusée.
+    text_without_prices = re.sub(r"à partir de\s+\d[\d\s]*€", " ", text_without_prices)
+    allowed = re.sub(r"\b0[1-4]\b", " ", text_without_prices.replace("07 49 25 83 41", " "))
+    if re.search(r"€|euros?\b|%", text_without_prices) or re.search(r"\d", allowed):
         sys.exit(1)
     # Les nombres écrits en lettres devant une unité (« quarante-huit heures », « vingt ans »).
     number_words = r"(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|quinze|vingt|trente|quarante|cinquante|soixante|cent|mille)"
-    if re.search(rf"\b{number_words}\S*\s+(?:jours?|semaines?|mois|ans?|années?|heures?|minutes?|clients?|projets?)\b", text, re.I):
+    if re.search(rf"\b{number_words}\S*\s+(?:jours?|semaines?|mois|ans?|années?|heures?|minutes?|clients?|projets?)\b", text_without_prices, re.I):
         sys.exit(1)
 PY
 }
@@ -484,8 +495,8 @@ c23() {
 
 c24() {
   local contact legal
-  contact="$(fetch "/contact" | main_text)"
-  # Délai tenu par Christopher (2026-10-05) : 24 à 48 heures, affiché sur la page de contact.
+  contact="$(fetch "/" | main_text)"
+  # Délai tenu par Christopher (2026-10-05) : 24 à 48 heures, affiché au-dessus du formulaire de la home.
   printf '%s' "$contact" | grep -q '24 à 48 heures' || return 1
   legal="$(fetch "/mentions-legales" | main_text)"
   # Éditeur et hébergeur identiques aux mentions légales de l'autre site de Christopher.
@@ -501,8 +512,8 @@ check C04 "canonical de chaque page sur son propre chemin" c04
 check C05 "404 : statut 404, un seul title, un seul robots noindex, aucun canonical" c05
 check C06 "en-têtes de sécurité présents, X-Powered-By absent" c06
 check C07 "/favicon.ico répond 200 en image" c07
-check C08 "sitemap : 9 URLs, sans changefreq, priority ni lastmod" c08
-check C09 "téléphone cliquable (tel:) sur /, /a-propos, /contact, sans emoji" c09
+check C08 "sitemap : 10 URLs, sans changefreq, priority ni lastmod" c08
+check C09 "téléphone cliquable (tel:) sur /, /a-propos, sans emoji" c09
 check C10 "JSON-LD valide et cohérent : ProfessionalService (logo, image, sans geo ni horaires), WebSite, Person (jobTitle)" c10
 check C11 "non-régression : robots.txt, sitemap déclaré, robots IA, llms.txt" c11
 check C12 "titles distincts (home ≤ 60 caractères) et descriptions ≤ 155 caractères" c12
@@ -511,12 +522,12 @@ check C14 "le nom du fondateur est visible sur /a-propos" c14
 check C15 "llms.txt : sans « numérique », « payant » ni « nous », avec Bleurville, le fondateur, la zone et les pages de service" c15
 check C16 "aucun terme proscrit (numérique, digital, SaaS, API, workflow, framework, payant) dans le texte visible et les attributs" c16
 check C17 "JSON-LD de l'entité : nom public, nom alternatif, zone d'intervention, fondateur, sameAs de l'agence = LinkedIn entreprise, Facebook, Instagram, TikTok, fiche Google, aucune autre mention d'Instagram ni de Facebook" c17
-check C18 "contact : adresse et lien vers /a-propos ; mentions légales : téléphone" c18
-check C19 "registre homogène à la première personne du singulier (aucun nous, notre, nos, on) sur /, /a-propos, /contact, pages de service et dans le JSON-LD" c19
+check C18 "pied de page de la home : adresse ; mentions légales : téléphone" c18
+check C19 "registre homogène à la première personne du singulier (aucun nous, notre, nos, on) sur /, /a-propos, pages de service et dans le JSON-LD" c19
 check C20 "mot « agence » : titre de la home, une seule fois « agence web » dans son texte, « agence vosgienne » sur la home et À propos" c20
 check C21 "zone : Bleurville absent de la home, départements voisins nommés une seule fois (À propos), aucune liste de communes, déplacement promis avec sa condition" c21
 check C22 "pages de service : H1 sur le sujet, contenu suffisant, FAQ, fondateur et lien À propos, maillage croisé, aucun chiffre inventé" c22
 check C23 "les quatre pages de service sont liées dans le contenu de la home et de la page À propos (hors pied de page)" c23
-check C24 "contact : délai de réponse 24 à 48 heures ; mentions légales : éditeur et hébergeur conformes" c24
+check C24 "home : délai de réponse 24 à 48 heures ; mentions légales : éditeur et hébergeur conformes" c24
 
 exit "$FAILED"
