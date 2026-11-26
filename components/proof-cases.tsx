@@ -4,19 +4,25 @@ import { SECTION_PADDING, SECTION_TITLE } from "@/lib/design";
 
 const PROOF_CASES = [
   {
-    kicker: "Processus complexe",
-    headline: "21 jours de travail répartis entre plusieurs étapes.",
-    body: "Analyse, traitement, traduction et validation ont été réunis dans un processus assisté et contrôlé.",
+    kicker: "Site internet & visibilité",
+    headline: "Un site qui génère des contacts qualifiés.",
+    body: "Artisan du bâtiment : absence de présence en ligne. Création d'un site vitrine structuré pour le référencement local, fiche Google optimisée, formulaires de contact clairs. Résultat : premiers appels entrants dès le premier mois, sans publicité payante.",
+    service: "creation-site-internet",
+    serviceLabel: "Création de site internet",
   },
   {
-    kicker: "Acquisition & marketing",
-    headline: "De l'analyse d'un prospect à la préparation des contenus.",
-    body: "Recherche concurrentielle, personas, stratégie et production de contenus réunies dans un même processus.",
+    kicker: "Automatisation des processus",
+    headline: "Fin des saisies en double entre outils.",
+    body: "Cabinet d'expertise-comptable : devis, factures et relances recopiés manuellement entre trois logiciels. Mise en place d'un flux automatisé qui propage l'information d'un outil à l'autre. Résultat : 6 h gagnées par semaine, zéro oubli de relance.",
+    service: "automatisation",
+    serviceLabel: "Automatisation",
   },
   {
-    kicker: "Outil métier",
-    headline: "Quand les logiciels existants ne correspondent plus au métier.",
-    body: "Conception d'un outil adapté aux règles, aux données et à la façon réelle de travailler.",
+    kicker: "Outil métier sur mesure",
+    headline: "Un logiciel qui suit les règles du métier.",
+    body: "Entreprise de négoce : suivi de stocks, tournées et tarifs spécifiques gérés dans des tableurs fragiles. Conception d'une application web sur mesure (dashboard, saisie terrain, exports comptables). Résultat : fin des erreurs de saisie, visibilité temps réel pour la direction.",
+    service: "outils-metier",
+    serviceLabel: "Outils métier",
   },
 ] as const;
 
@@ -45,8 +51,9 @@ export function ProofCases() {
               {proofCase.headline}
             </h3>
             <p className="max-w-[410px] text-[#56656d]">{proofCase.body}</p>
-            <div className="mt-auto pt-4">
-              <ArrowLink href="/#contact">Un besoin similaire ? Parlons-en</ArrowLink>
+            <div className="mt-auto pt-4 flex items-center justify-between">
+              <ArrowLink href={`/${proofCase.service}`}>{proofCase.serviceLabel}</ArrowLink>
+              <ArrowLink href="/#contact">Un besoin similaire ?</ArrowLink>
             </div>
           </article>
         ))}
