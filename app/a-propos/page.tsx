@@ -233,7 +233,7 @@ export default function AProposPage() {
         >
           <Image
             src="/images/about-proximite.jpg"
-            alt=""
+            alt="Christopher Bichon, fondateur de MetaVosgiens, en déplacement chez un client vosgien"
             fill
             sizes="(min-width: 768px) 45vw, 100vw"
             className="object-cover"

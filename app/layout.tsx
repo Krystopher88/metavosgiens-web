@@ -55,7 +55,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": "LocalBusiness",
       "@id": "https://metavosgiens.com/#organization",
       name: SITE.name,
       alternateName: `${SITE.name} by KRYST`,
@@ -79,12 +79,12 @@ const organizationJsonLd = {
         addressCountry: "FR",
       },
       areaServed: SERVICE_AREA.map((name) => ({ "@type": "AdministrativeArea", name })),
+      priceRange: "€€",
       sameAs: [
         SITE.contactLinkedInCompany,
         SITE.contactFacebook,
         SITE.contactInstagram,
         SITE.contactTikTok,
-        SITE.googleBusinessProfile,
       ],
       founder: {
         "@id": "https://metavosgiens.com/#person"

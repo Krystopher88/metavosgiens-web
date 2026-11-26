@@ -13,6 +13,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 // scrolls within the current page and does nothing on pages other than the
 // homepage, since these sections only exist there. "À propos" is the real
 // /a-propos page, not a homepage anchor.
+// On non-homepage pages, anchor links point to the homepage with the hash.
 const NAV_LINKS = [
   { label: "Accueil", href: "/#top" },
   { label: "Création de site internet", href: "/creation-site-internet" },

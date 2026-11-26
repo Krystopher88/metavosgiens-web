@@ -5,6 +5,10 @@
  * has scrolled away from that anchor. This restores the expected scroll
  * (to top, or to the target section) for exactly that case, and steps aside
  * for every other click so next/link's normal navigation still runs.
+ *
+ * Also handles anchor links from non-homepage pages pointing to homepage
+ * sections (e.g. /#proof from /creation-site-internet): let navigation happen,
+ * the page reload will handle the scroll.
  */
 export function handleInPageNavClick(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
   let url: URL;
@@ -14,6 +18,7 @@ export function handleInPageNavClick(event: React.MouseEvent<HTMLAnchorElement>,
     return;
   }
 
+  // If target is a different pathname (e.g. homepage from a subpage), let next/link navigate normally
   if (url.pathname !== window.location.pathname) return;
 
   const targetHash = url.hash.replace("#", "");

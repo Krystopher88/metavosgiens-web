@@ -16,7 +16,7 @@ export function LocalSection() {
       >
         <Image
           src="/images/local-vosges.jpg"
-          alt=""
+          alt="Route vosgienne traversant collines et forêts, symbolisant la proximité de MetaVosgiens avec les entreprises locales"
           fill
           sizes="(min-width: 768px) 45vw, 100vw"
           className="object-cover"
