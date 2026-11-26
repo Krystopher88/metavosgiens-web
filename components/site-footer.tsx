@@ -13,16 +13,20 @@ import { Mail, Phone, MapPin } from "lucide-react";
 // scrolls within the current page and does nothing on pages other than the
 // homepage, since these sections only exist there. "À propos" is the real
 // /a-propos page, not a homepage anchor.
-// On non-homepage pages, anchor links point to the homepage with the hash.
-const NAV_LINKS = [
-  { label: "Accueil", href: "/#top" },
+// Same groups and same order as the header: the four services, then the agency pages. The home
+// page is the logo and "Parler de mon besoin" is the button, so neither is repeated as a link.
+const SERVICE_LINKS = [
   { label: "Création de site internet", href: "/creation-site-internet" },
   { label: "Automatisation", href: "/automatisation" },
   { label: "Intelligence artificielle", href: "/intelligence-artificielle" },
   { label: "Outils métier", href: "/outils-metier" },
-  { label: "À propos", href: "/a-propos" },
+] as const;
+
+const AGENCY_LINKS = [
   { label: "Exemples", href: "/#proof" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Tarifs", href: "/tarif" },
+  { label: "À propos", href: "/a-propos" },
+  { label: "Parrainage", href: "/parrainage" },
 ] as const;
 
 const LEGAL_LINKS = [
@@ -52,11 +56,16 @@ export function SiteFooter() {
 
   return (
     <footer className="w-full bg-navy px-7 pt-[60px] pb-[30px] text-white">
-      <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr_1fr] lg:gap-12">
         <div>
-          <div className="text-[24px]">
+          <Link
+            href="/#top"
+            onClick={(event) => handleInPageNavClick(event, "/#top")}
+            aria-label="MetaVosgiens, retour à l'accueil"
+            className="inline-block rounded-sm text-[24px] outline-none focus-visible:ring-3 focus-visible:ring-white/50"
+          >
             <Logo variant="onDark" />
-          </div>
+          </Link>
           <div className="mt-[14px] text-[11px] tracking-[0.18em] text-[#8e9ca4]">BY KRYST</div>
           <p className="mt-4 max-w-[280px] text-sm text-[#d5dddf]">{SITE.tagline}</p>
           {!isOfferPage && (
@@ -67,27 +76,37 @@ export function SiteFooter() {
         </div>
 
         <nav
-          className="flex flex-col gap-3 text-sm text-[#d5dddf]"
+          className="grid grid-cols-2 gap-8 text-sm text-[#d5dddf]"
           aria-label="Navigation du pied de page"
         >
-          <p className={LABEL_CLASS}>Navigation</p>
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={(event) => handleInPageNavClick(event, link.href)}
-              className={LINK_CLASS}
-            >
-              {link.label}
-            </Link>
-          ))}
-          {/* prefetch={false}: a prefetched static page is not requested from the server on the real
-              click, so the visit would escape the server-side counter (proxy.ts). */}
-          {!isOfferPage && (
-            <Link href={`${OFFER_PATH}?src=site`} prefetch={false} className={LINK_CLASS}>
-              Site offert
-            </Link>
-          )}
+          <div className="flex flex-col gap-3">
+            <p className={LABEL_CLASS}>Services</p>
+            {SERVICE_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className={LINK_CLASS}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className={LABEL_CLASS}>L&apos;agence</p>
+            {AGENCY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={(event) => handleInPageNavClick(event, link.href)}
+                className={LINK_CLASS}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {/* prefetch={false}: a prefetched static page is not requested from the server on the real
+                click, so the visit would escape the server-side counter (proxy.ts). */}
+            {!isOfferPage && (
+              <Link href={`${OFFER_PATH}?src=site`} prefetch={false} className={LINK_CLASS}>
+                Site offert
+              </Link>
+            )}
+          </div>
         </nav>
 
         <div className="flex flex-col gap-3 text-sm text-[#d5dddf]">
@@ -108,22 +127,22 @@ export function SiteFooter() {
             <MapPin size={20} />
             <span>13 rue du Creux Challot<br />88410 Bleurville</span>
           </div>
-          {SOCIAL_LINKS.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${LINK_CLASS} flex items-center gap-2`}
-            >
-              <span className="w-5">
+          <div className="mt-1 flex items-center gap-3">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className={`${LINK_CLASS} grid h-10 w-10 place-items-center rounded-full border border-white/25 hover:border-white/60`}
+              >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d={social.iconPath} />
                 </svg>
-              </span>
-              <span>{social.label}</span>
-            </a>
-          ))}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
