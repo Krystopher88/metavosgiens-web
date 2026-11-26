@@ -20,7 +20,7 @@ Les articles sont produits à partir d'articles existants : Christopher fait des
 | D3 | **Les sources ne sont pas citées** dans les articles. | décidé |
 | D4 | Plusieurs **gabarits**, un par forme d'article (voir §6). Un gabarit ne décide que de la mise en page ; le contenu est le même texte simple. | décidé pour le principe, **[ma proposition]** pour les trois formes et leurs noms |
 | D5 | Chaque gabarit prévoit des **emplacements d'images** (couverture et images dans le texte), libres de droit. | décidé |
-| D6 | Les images sont **choisies par l'agent spécialisé**, qui a une connexion API avec une banque d'images libre de droit. Le site, lui, n'appelle jamais cette banque : l'agent télécharge l'image dans le dépôt. | décidé |
+| D6 | Les images sont **choisies par l'agent spécialisé**, qui a une connexion API avec une banque d'images libre de droit. Le site, lui, n'appelle jamais cette banque : l'agent télécharge l'image dans le dépôt, donc aucune clé d'accès dans le site. La banque en place est **Pexels** (clé `PEXELS_API_KEY` dans le dossier de l'agent marketing, appel direct sans serveur MCP, essai réussi le 2026-10-30 ; Unsplash écarté car son API impose un crédit, Pixabay car sa licence n'était pas confirmée à la source officielle). | décidé (le principe) ; la banque est le constat du 2026-11-26 |
 | D7 | Le domaine de l'article (les quatre domaines existants) sert de filtre sur `/blog` et détermine la page de service vers laquelle l'article renvoie. | **[ma proposition]**, reprise du spec d'octobre |
 
 ## 3. Buts, non-buts, anti-buts
@@ -126,7 +126,8 @@ Elles seront consignées dans `docs/BLOG.md`, le document que lira l'agent spéc
 
 - Noms et nombre définitifs des gabarits (§6).
 - Lien « Blog » dans l'en-tête en plus du pied de page.
-- Banque d'images utilisée par l'agent et ses conditions de licence : à vérifier au moment de rédiger `docs/BLOG.md`.
+- Pexels : relire sa licence sur la page officielle au moment de rédiger `docs/BLOG.md` (lue le 2026-10-30 : usage gratuit, crédit non obligatoire, modification permise ; interdits : revente telle quelle, laisser croire à l'appui d'une personne ou d'une marque visible, redistribution sur une autre banque, usage comme marque). Conséquence pour les articles : éviter les visages reconnaissables et les marques visibles.
+- La clé Pexels vit dans le dossier de l'agent marketing, pas dans ce dépôt. Où l'agent spécialisé du blog la trouvera (même clé ou clé à lui) est à décider ; elle ne doit jamais entrer dans le dépôt du site.
 - Qui passe un article de brouillon à publié : Christopher pour les premiers ; ensuite à décider.
 - Thèmes des premiers articles et rythme visé.
 - Comptage de visites du blog, repoussé à plus tard.
