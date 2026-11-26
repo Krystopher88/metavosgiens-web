@@ -3,6 +3,7 @@ import { Phone } from "lucide-react";
 import { ArrowLink } from "@/components/arrow-link";
 import { ContactCtaButton } from "@/components/contact-cta-button";
 import { Eyebrow } from "@/components/eyebrow";
+import { ServicePricing } from "@/components/service-pricing";
 import { TopographicContours } from "@/components/topographic-contours";
 import { SECTION_PADDING, SECTION_TITLE } from "@/lib/design";
 import { SITE } from "@/lib/content";
@@ -89,6 +90,8 @@ export function ServicePage({ content }: ServicePageProps) {
           </div>
         )}
       </section>
+
+      <ServicePricing path={content.path} />
 
       <section className={`relative overflow-hidden bg-navy ${SECTION_PADDING}`}>
         <TopographicContours side="right" />

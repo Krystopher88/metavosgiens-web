@@ -16,9 +16,9 @@ import { OFFER_PATH } from "@/lib/offer";
 // homepage's "Proximité" section (id="about" was a leftover anchor name from
 // before /a-propos existed as its own page).
 const NAV_LINKS = [
-  { label: "À propos", href: "/a-propos" },
   { label: "Exemples", href: "/#proof" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Tarifs", href: "/tarif" },
+  { label: "À propos", href: "/a-propos" },
 ] as const;
 
 // The four service pages are also listed in the footer. In the header they sit in a "Services"

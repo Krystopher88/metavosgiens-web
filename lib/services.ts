@@ -1,3 +1,5 @@
+import { entryPrice } from "@/lib/pricing";
+
 type ServiceItem = {
   title: string;
   body: string;
@@ -33,7 +35,8 @@ export type ServicePageContent = {
   related: readonly { text: string; href: string; label: string }[];
 };
 
-// Same answer on both pages: the price depends on the project, and no figure may be invented.
+// Closing sentence shared by the four price answers. Entry prices are read from lib/pricing.ts
+// (entryPrice), never typed here: no figure may be invented or drift from the price block.
 const PRICE_ANSWER =
   "Après un premier échange gratuit, je vous remets un cadrage écrit avec le périmètre, les délais et le budget, que vous validez avant que je démarre.";
 
@@ -127,7 +130,7 @@ export const WEBSITE_SERVICE: ServicePageContent = {
   faq: [
     {
       question: "Combien coûte la création d'un site internet ?",
-      answer: `Cela dépend de ce dont vous avez besoin : nombre de pages, textes à rédiger, fonctions particulières. ${PRICE_ANSWER}`,
+      answer: `Un site de six pages, avec formulaire de contact, galerie photos et fiche Google, démarre ${entryPrice("/creation-site-internet", "Site de 6 pages")} : c'est un prix d'entrée. Le prix final dépend de ce dont vous avez besoin : nombre de pages, textes à rédiger, fonctions particulières. ${PRICE_ANSWER}`,
     },
     {
       question: "Dois-je savoir ce que je veux avant de vous appeler ?",
@@ -269,7 +272,7 @@ export const AUTOMATION_SERVICE: ServicePageContent = {
     },
     {
       question: "Combien cela coûte-t-il ?",
-      answer: `Cela dépend du nombre de tâches concernées et de la complexité de chacune. ${PRICE_ANSWER}`,
+      answer: `Une automatisation simple, entre deux outils, démarre ${entryPrice("/automatisation", "Simple")}, une standard ${entryPrice("/automatisation", "Standard")} et une avancée ${entryPrice("/automatisation", "Avancée")} : ce sont des prix d'entrée. Le prix final dépend du nombre de tâches concernées, de la complexité de chacune et de vos outils. ${PRICE_ANSWER}`,
     },
     TRAVEL_QUESTION,
   ],
@@ -381,7 +384,7 @@ export const AI_SERVICE: ServicePageContent = {
     },
     {
       question: "Combien cela coûte-t-il ?",
-      answer: `Cela dépend de l'usage envisagé. ${PRICE_ANSWER}`,
+      answer: `Un atelier de prise en main démarre ${entryPrice("/intelligence-artificielle", "Atelier de prise en main")}, un assistant sur vos informations ${entryPrice("/intelligence-artificielle", "Assistant sur vos informations")} et un assistant de recherche dans vos documents ${entryPrice("/intelligence-artificielle", "Assistant de recherche dans vos documents")} : ce sont des prix d'entrée. Le prix final dépend de l'usage envisagé. ${PRICE_ANSWER}`,
     },
     TRAVEL_QUESTION,
   ],
@@ -488,7 +491,7 @@ export const TOOLS_SERVICE: ServicePageContent = {
     DATA_QUESTION,
     {
       question: "Combien coûte un outil sur mesure ?",
-      answer: `Cela dépend de ce que l'outil doit faire. ${PRICE_ANSWER}`,
+      answer: `Un outil simple démarre ${entryPrice("/outils-metier", "Outil simple")} et un outil standard ${entryPrice("/outils-metier", "Outil standard")} : ce sont des prix d'entrée. Un outil avancé se chiffre sur devis. Le prix final dépend de ce que l'outil doit faire. ${PRICE_ANSWER}`,
     },
     TRAVEL_QUESTION,
   ],
