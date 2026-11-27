@@ -21,6 +21,9 @@ const NAV_LINKS = [
   { label: "À propos", href: "/a-propos" },
 ] as const;
 
+// Shown only once an article is published (see app/layout.tsx), like the footer link.
+const BLOG_LINK = { label: "Blog", href: "/blog" } as const;
+
 // The four service pages are also listed in the footer. In the header they sit in a "Services"
 // disclosure menu on desktop, and as a group in the mobile menu; the links stay in the HTML while
 // the menu is closed.
@@ -34,7 +37,10 @@ const SERVICE_LINKS = [
 const LINK_CLASS =
   "rounded-sm text-text outline-none transition-colors hover:text-green focus-visible:ring-3 focus-visible:ring-ring/50";
 
-export function SiteHeader() {
+export function SiteHeader({ showBlogLink }: { showBlogLink: boolean }) {
+  const navLinks = showBlogLink
+    ? [...NAV_LINKS.slice(0, 2), BLOG_LINK, ...NAV_LINKS.slice(2)]
+    : NAV_LINKS;
   // The campaign page has its own call to action ("Je candidate"): the contact button, which
   // leads to the home page form outside the test's measure, would compete with it.
   const showContactCta = usePathname() !== OFFER_PATH;
@@ -131,7 +137,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </div>
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -191,7 +197,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </div>
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}

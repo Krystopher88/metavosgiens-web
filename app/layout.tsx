@@ -128,7 +128,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <SiteHeader />
+        <SiteHeader showBlogLink={hasPublishedArticles()} />
         {children}
         <SiteFooter showBlogLink={hasPublishedArticles()} />
         <AnalyticsConsent />
