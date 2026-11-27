@@ -13,7 +13,7 @@ const OG_IMAGE = {
   alt: OG_IMAGE_ALT,
 };
 
-export type PageImage = { url: string; alt: string };
+export type PageImage = { url: string; alt: string; type?: string; width?: number; height?: number };
 
 // `fullTitle` replaces the layout's title template and the "title — site name" social title
 // with one exact string; `image` replaces the root share image. Pages that pass neither keep
