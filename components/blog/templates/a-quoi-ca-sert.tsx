@@ -1,12 +1,16 @@
 import { ArticleFrame } from "@/components/blog/article-frame";
-import { BlogContent } from "@/components/blog/blog-content";
+import { ArticleIntro, ArticleSections } from "@/components/blog/article-sections";
 import type { Article } from "@/lib/blog/articles";
+import { splitSections } from "@/lib/blog/sections";
 
-// Explaining a subject: continuous reading, images wider than the text column.
+// Explaining a subject: full-width bands, images beside the text and alternating sides.
 export function AQuoiCaSertTemplate({ article }: { article: Article }) {
+  const { intro, sections } = splitSections(article.blocks);
+
   return (
     <ArticleFrame article={article}>
-      <BlogContent blocks={article.blocks} images={article.images} wideImages />
+      <ArticleIntro blocks={intro} images={article.images} />
+      <ArticleSections sections={sections} images={article.images} />
     </ArticleFrame>
   );
 }

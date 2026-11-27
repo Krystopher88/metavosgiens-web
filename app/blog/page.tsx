@@ -27,7 +27,7 @@ export default function BlogPage() {
 
   return (
     <main className={SECTION_PADDING}>
-      <div className="mx-auto max-w-[1100px]">
+      <div>
         <Eyebrow>Blog</Eyebrow>
         <h1 className="mt-4 max-w-[760px] font-heading text-[34px] leading-[1.08] font-extrabold tracking-[-0.045em] text-text sm:text-[42px] md:text-[50px] md:tracking-[-0.055em]">
           Ce que je peux changer dans votre entreprise, expliqué simplement

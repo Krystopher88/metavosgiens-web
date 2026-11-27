@@ -4,24 +4,21 @@ import { ArticleCover } from "@/components/blog/article-cover";
 import { ArticleHeader } from "@/components/blog/article-header";
 import type { Article } from "@/lib/blog/articles";
 
-type ArticleFrameProps = { article: Article; wide?: boolean; children: ReactNode };
+type ArticleFrameProps = { article: Article; children: ReactNode };
 
-// What the three templates share: header, cover, a body column, and the closing block.
-export function ArticleFrame({ article, wide = false, children }: ArticleFrameProps) {
+// What the three templates share: a two-column opening like the service pages (title on the
+// left, cover on the right), then the body bands the template provides, then the closing block.
+export function ArticleFrame({ article, children }: ArticleFrameProps) {
   return (
     <main>
       <article>
-        <header className="px-5 pt-10 md:px-7 md:pt-[56px]">
-          <div className="mx-auto max-w-[720px]">
+        <header className="grid grid-cols-1 gap-8 px-5 py-10 md:min-h-[520px] md:grid-cols-[1fr_1.1fr] md:gap-10 md:px-7 md:pt-[42px] md:pb-5">
+          <div className="flex flex-col justify-center md:py-[40px] md:pb-16">
             <ArticleHeader article={article} />
           </div>
-          <div className="mx-auto mt-8 max-w-[960px]">
-            <ArticleCover cover={article.cover} />
-          </div>
+          <ArticleCover cover={article.cover} />
         </header>
-        <div className="px-5 pb-6 md:px-7">
-          <div className={`mx-auto ${wide ? "max-w-[960px]" : "max-w-[720px]"}`}>{children}</div>
-        </div>
+        {children}
       </article>
       <ArticleClosing domain={article.domain} />
     </main>

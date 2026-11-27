@@ -7,7 +7,6 @@ type BlogContentProps = {
   blocks: Block[];
   images: Record<string, ArticleImage>;
   quoteStyle?: "quote" | "callout";
-  wideImages?: boolean;
 };
 
 const PARAGRAPH = "mt-5 text-base leading-7 text-[#3c4a54] md:text-lg md:leading-8";
@@ -45,12 +44,7 @@ function Inlines({ inlines }: { inlines: Inline[] }) {
   );
 }
 
-export function BlogContent({
-  blocks,
-  images,
-  quoteStyle = "quote",
-  wideImages = false,
-}: BlogContentProps) {
+export function BlogContent({ blocks, images, quoteStyle = "quote" }: BlogContentProps) {
   return (
     <>
       {blocks.map((block, index) => {
@@ -120,7 +114,7 @@ export function BlogContent({
         const image = images[block.file];
         if (!image) return null;
         return (
-          <figure key={index} className={wideImages ? "mt-8 md:-mx-12" : "mt-8"}>
+          <figure key={index} className="mt-8">
             <Image
               src={image.src}
               alt={block.alt}
