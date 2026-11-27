@@ -1,3 +1,4 @@
+import { getArticles } from "@/lib/blog/articles";
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/content";
 
@@ -16,6 +17,19 @@ const PATHS = [
   "/politique-confidentialite",
 ];
 
+// The blog appears here only once an article is published. An article's lastmod is its
+// `updatedAt`, which is set only when its content really changed; without it, no lastmod.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((path) => ({ url: `${SITE.url}${path}` }));
+  const pages: MetadataRoute.Sitemap = PATHS.map((path) => ({ url: `${SITE.url}${path}` }));
+  const articles = getArticles();
+  if (articles.length === 0) return pages;
+
+  return [
+    ...pages,
+    { url: `${SITE.url}/blog` },
+    ...articles.map((article) => ({
+      url: `${SITE.url}/blog/${article.slug}`,
+      ...(article.updatedAt ? { lastModified: article.updatedAt } : {}),
+    })),
+  ];
 }

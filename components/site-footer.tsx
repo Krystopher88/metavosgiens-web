@@ -29,6 +29,9 @@ const AGENCY_LINKS = [
   { label: "Parrainage", href: "/parrainage" },
 ] as const;
 
+// Shown only once an article is published (see app/layout.tsx).
+const BLOG_LINK = { label: "Blog", href: "/blog" } as const;
+
 const LEGAL_LINKS = [
   { label: "Mentions légales", href: "/mentions-legales" },
   { label: "Politique de confidentialité", href: "/politique-confidentialite" },
@@ -48,7 +51,7 @@ const LINK_CLASS =
 
 const LABEL_CLASS = "text-[11px] font-bold tracking-[0.1em] text-[#8e9ca4]";
 
-export function SiteFooter() {
+export function SiteFooter({ showBlogLink }: { showBlogLink: boolean }) {
   // On the campaign page the contact button is left out (it would compete with "Je candidate")
   // and so is the link to that very page.
   const isOfferPage = usePathname() === OFFER_PATH;
@@ -89,7 +92,7 @@ export function SiteFooter() {
           </div>
           <div className="flex flex-col gap-3">
             <p className={LABEL_CLASS}>L&apos;agence</p>
-            {AGENCY_LINKS.map((link) => (
+            {[...AGENCY_LINKS, ...(showBlogLink ? [BLOG_LINK] : [])].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

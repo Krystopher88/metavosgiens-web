@@ -3,6 +3,7 @@ node_modules
 .git
 docs
 **/*.md
+!content/blog/**/*.md
 .env*.local
 .superpowers
 tsconfig.tsbuildinfo

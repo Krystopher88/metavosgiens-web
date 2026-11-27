@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SERVICE_AREA, SITE } from "@/lib/content";
+import { hasPublishedArticles } from "@/lib/blog/articles";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { AnalyticsConsent } from "@/components/analytics-consent";
@@ -129,7 +130,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <SiteHeader />
         {children}
-        <SiteFooter />
+        <SiteFooter showBlogLink={hasPublishedArticles()} />
         <AnalyticsConsent />
       </body>
     </html>
