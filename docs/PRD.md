@@ -125,10 +125,11 @@ Ne jamais fabriquer de métriques.
 - authentification ;
 - base de données ;
 - CMS ;
-- blog ;
 - marketplace ;
 - chatbot ;
 - système de réservation ;
 - back-office ;
 - catalogue SaaS ;
 - Supabase.
+
+Le blog, d'abord hors périmètre, a été ajouté le 2026-11-26 (articles en fichiers, sans base de données ni CMS) : voir `docs/superpowers/specs/2026-11-26-blog-design.md` et `docs/BLOG.md`.

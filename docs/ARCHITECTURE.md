@@ -94,6 +94,17 @@ Page d'atterrissage temporaire (test du 15 au 24/10/2026), décidée le 2026-10-
 - `lib/offer-fields.ts` (champs, libellés, listes) est importé par le navigateur ; `lib/offer-schema.ts` (zod) reste côté serveur, sinon zod part dans le JavaScript de la page ;
 - logique pure testée avec `npm run test` (lanceur natif de Node, dossier `tests/`), page contrôlée par `scripts/site-offert-check.sh`.
 
+## Blog `/blog`
+
+Décidé le 2026-11-26 (`docs/superpowers/specs/2026-11-26-blog-design.md`). Articles en fichiers, sans base de données, sans API, sans CMS :
+- `content/blog/<slug>.md` : en-tête YAML puis texte restreint ; images dans `public/blog/<slug>/` (téléchargées, jamais liées à un site externe) ; format complet dans `docs/BLOG.md` ;
+- `lib/blog/*` lit et valide tout **à la construction** (`zod`) : un article invalide fait échouer le build avec le nom du fichier et du champ ; pages statiques (`generateStaticParams`, `dynamicParams = false`) ;
+- trois gabarits (`a-quoi-ca-sert`, `ou-l-utiliser`, `par-ou-commencer`) dans `components/blog/templates/` : ouverture à deux colonnes, bandes pleine largeur, images en quinconce (`components/blog/article-sections.tsx`) ; le bloc « Où je peux intervenir » est construit par le site à partir du domaine de l'article ;
+- invisible tant qu'aucun article n'est publié : `/blog` répond 404, aucune entrée dans le plan du site, aucun lien dans l'en-tête ni dans le pied de page (`hasPublishedArticles()` dans `app/layout.tsx`) ;
+- brouillons : `draft: true` ; `BLOG_SHOW_DRAFTS=1` ne sert qu'à une construction locale de prévisualisation ; les articles d'essai `exemple-*` sont exclus de l'image Docker (`.dockerignore`, dont l'exception `!content/blog/**/*.md` est protégée par `tests/dockerignore.test.ts`) ;
+- métadonnées : `og:type` vaut `article` (avec `published_time` et `modified_time`) sur les articles, `website` ailleurs ; données structurées `BlogPosting` reliées à l'organisation et à la personne du layout ;
+- contrôles : `npm test` (lecture, validation, données structurées, `.dockerignore`) et `scripts/blog-check.sh [BASE_URL] [drafts|prod]` (B01 à B12 sur une construction avec brouillons, P01 à P03 sur la production).
+
 ## Évolution future
 
 Supabase pourra être introduit seulement lorsqu'un besoin réel apparaît :

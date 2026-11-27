@@ -50,6 +50,8 @@ La homepage contient les principales informations commerciales. Pages de service
 
 Page de campagne : `/site-offert` (décisions du 2026-10-09, voir `docs/decisions/2026-10-09.md`). Hors navigation, `noindex`, absente du sitemap, liée seulement par un lien du pied de page des autres pages ; elle garde l'en-tête et le pied de page du site, sans le bouton « Parler de mon besoin ». Temporaire (test du 15 au 24/10/2026) : retirer ce lien à la fin du test.
 
+Blog : `/blog` et `/blog/[slug]` (décisions du 2026-11-26, voir `docs/superpowers/specs/2026-11-26-blog-design.md` et `docs/BLOG.md`). Articles en fichiers `content/blog/*.md`. Invisible (404, absent du plan du site, de l'en-tête et du pied de page) tant qu'aucun article n'est publié ; le lien « Blog » apparaît avec le premier article. Un brouillon (`draft: true`) n'est jamais publié.
+
 ## UX homepage
 
 Ordre obligatoire :
