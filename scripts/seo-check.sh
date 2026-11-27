@@ -133,17 +133,14 @@ c07() {
 }
 
 c08() {
-  local xml base_count
+  local xml
   xml="$(fetch "/sitemap.xml")"
-  # Base URLs: 10 pages statiques (home, 4 services, tarif, parrainage, a-propos, mentions, politique)
-  # Blog index + articles sont ajoutés dynamiquement quand il y a des articles publiés.
-  # On vérifie : au moins 10 URLs, pas de changefreq/priority, lastmod seulement sur articles (optionnel).
-  base_count="$(printf '%s' "$xml" | count '<loc>')"
-  [ "$base_count" -ge 10 ] || return 1
+  # Les pages du blog, quand il y a des articles publiés, s'ajoutent aux 10 pages du site.
+  [ "$(printf '%s' "$xml" | grep -o '<loc>[^<]*</loc>' | grep -vc '/blog')" = "10" ] || return 1
   [ "$(printf '%s' "$xml" | count '<changefreq>')" = "0" ] || return 1
   [ "$(printf '%s' "$xml" | count '<priority>')" = "0" ] || return 1
-  # lastmod est absent sur les pages statiques, présent optionnellement sur les articles (updatedAt)
-  # On ne valide pas le compte exact de lastmod car il dépend du contenu publié.
+  # Aucune date de dernière modification, sauf éventuellement celle d'un article du blog.
+  [ "$(printf '%s' "$xml" | count '<lastmod>')" -le "$(printf '%s' "$xml" | grep -o '<loc>[^<]*/blog/[^<]*</loc>' | wc -l | tr -d ' ')" ]
 }
 
 c09() {
@@ -517,7 +514,7 @@ check C04 "canonical de chaque page sur son propre chemin" c04
 check C05 "404 : statut 404, un seul title, un seul robots noindex, aucun canonical" c05
 check C06 "en-têtes de sécurité présents, X-Powered-By absent" c06
 check C07 "/favicon.ico répond 200 en image" c07
-check C08 "sitemap : 10 URLs, sans changefreq, priority ni lastmod" c08
+check C08 "sitemap : 10 URLs hors blog, sans changefreq ni priority, lastmod seulement pour des articles" c08
 check C09 "téléphone cliquable (tel:) sur /, /a-propos, sans emoji" c09
 check C10 "JSON-LD valide et cohérent : ProfessionalService (logo, image, sans geo ni horaires), WebSite, Person (jobTitle)" c10
 check C11 "non-régression : robots.txt, sitemap déclaré, robots IA, llms.txt" c11

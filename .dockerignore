@@ -3,7 +3,10 @@ node_modules
 .git
 docs
 **/*.md
+# Blog articles are Markdown: let them into the image, but keep the example articles out.
 !content/blog/**/*.md
+content/blog/exemple-*
+public/blog/exemple-*
 .env*.local
 .superpowers
 tsconfig.tsbuildinfo

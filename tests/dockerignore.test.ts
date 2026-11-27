@@ -1,59 +1,45 @@
-import { readFileSync } from "fs";
-import { resolve } from "path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 
-function matchesDockerignore(pattern: string, filepath: string): boolean {
-  // Simple glob matching for dockerignore patterns
-  // ** matches any number of directories (including zero)
-  // * matches any characters except /
-  // Convert to regex carefully: ** before / or at end can match zero directories
-  let regexPattern = pattern
-    .replace(/\./g, "\\.")
-    .replace(/\*\*\/\*/g, "(?:.*/)?[^/]*")  // **/* matches zero or more dirs then filename
-    .replace(/\*\*/g, ".*")                  // ** alone matches anything including /
-    .replace(/\*/g, "[^/]*");                // * matches anything except /
+// Docker applies the .dockerignore rules in order: the last rule that matches a path wins.
+const rules = fs
+  .readFileSync(new URL("../.dockerignore", import.meta.url), "utf8")
+  .split("\n")
+  .map((line) => line.trim())
+  .filter((line) => line !== "" && !line.startsWith("#"));
 
-  // Handle **/*.md pattern - ** can match zero directories
-  regexPattern = regexPattern.replace(/\(\?:\.\*\/\)\?\[\^\/\]\*\\\.md$/, "(?:.*/)?[^/]*\\.md$");
-  // Handle **/*.md at end more generally
-  regexPattern = regexPattern.replace(/\(\?:\.\*\/\)\?\[\^\/\]\*/g, "(?:.*/)?[^/]*");
-
-  return new RegExp(`^${regexPattern}$`).test(filepath);
+function toRegExp(pattern: string): RegExp {
+  const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+  const source = escaped.replace(/\*\*\/|\*\*|\*/g, (token) =>
+    token === "**/" ? "(?:.*/)?" : token === "**" ? ".*" : "[^/]*",
+  );
+  return new RegExp(`^${source}(?:/.*)?$`);
 }
 
-function isExcludedByDockerignore(dockerignorePath: string, filepath: string): boolean {
-  const content = readFileSync(dockerignorePath, "utf8");
-  const lines = content.split("\n").filter((line) => line.trim() && !line.startsWith("#"));
-
-  let excluded = false;
-  for (const line of lines) {
-    const negate = line.startsWith("!");
-    const pattern = negate ? line.slice(1) : line;
-    if (matchesDockerignore(pattern, filepath)) {
-      excluded = !negate;
-    }
+function isIgnored(file: string): boolean {
+  let ignored = false;
+  for (const rule of rules) {
+    const negated = rule.startsWith("!");
+    if (toRegExp(negated ? rule.slice(1) : rule).test(file)) ignored = !negated;
   }
-  return excluded;
+  return ignored;
 }
 
-test(".dockerignore excludes .md files but includes content/blog/**/*.md", () => {
-  const dockerignorePath = resolve(process.cwd(), ".dockerignore");
+test("un article publié entre dans l'image Docker, malgré l'exclusion de tous les .md", () => {
+  assert.equal(isIgnored("content/blog/mon-article.md"), false);
+});
 
-  // Check that the exception rule exists in the file
-  const content = readFileSync(dockerignorePath, "utf8");
-  assert.ok(content.includes("!content/blog/**/*.md"), "Exception rule for content/blog/**/*.md not found");
+test("les articles d'essai et leurs images restent hors de l'image Docker", () => {
+  assert.equal(isIgnored("content/blog/exemple-a-quoi-ca-sert.md"), true);
+  assert.equal(isIgnored("public/blog/exemple-a-quoi-ca-sert/couverture.png"), true);
+});
 
-  // Test files
-  const testFiles = [
-    { path: "content/blog/exemple-article.md", shouldBeExcluded: false },
-    { path: "content/blog/subfolder/another.md", shouldBeExcluded: false },
-    { path: "docs/some-doc.md", shouldBeExcluded: true },
-    { path: "README.md", shouldBeExcluded: true },
-  ];
+test("les images d'un vrai article entrent dans l'image Docker", () => {
+  assert.equal(isIgnored("public/blog/mon-article/couverture.jpg"), false);
+});
 
-  for (const { path, shouldBeExcluded } of testFiles) {
-    const excluded = isExcludedByDockerignore(dockerignorePath, path);
-    assert.strictEqual(excluded, shouldBeExcluded, `${path} exclusion status mismatch`);
-  }
+test("les autres fichiers Markdown restent exclus", () => {
+  assert.equal(isIgnored("docs/PRD.md"), true);
+  assert.equal(isIgnored("README.md"), true);
 });
