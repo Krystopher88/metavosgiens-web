@@ -109,6 +109,10 @@ if MODE == "drafts":
     check("B06", "og:image = couverture de l'article, image par défaut sans couverture",
           lambda: each_fixture(lambda slug, _t, _p, cover: (lambda image: image == "%s/blog/%s/couverture.png" % (PROD, slug) if cover else "opengraph-image" in (image or ""))(
               meta(get("/blog/" + slug)[1], "og:image"))))
+    check("B12", "og:type = article, avec la date de publication ; /blog reste de type website",
+          lambda: each_fixture(lambda slug, *_: meta(get("/blog/" + slug)[1], "og:type") == "article"
+                               and meta(get("/blog/" + slug)[1], "article:published_time") is not None)
+          and meta(blog_page, "og:type") == "website")
     check("B07", "bloc de fin : « Où je peux intervenir », lien vers la page de service, bouton de contact",
           lambda: each_fixture(lambda slug, _t, path, _c: (lambda main: "Où je peux intervenir" in main
               and 'href="%s"' % path in main and "Parler de mon besoin" in main)(main_html(get("/blog/" + slug)[1]))))

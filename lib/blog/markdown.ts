@@ -38,8 +38,10 @@ export function splitFrontmatter(source: string): { data: unknown; body: string 
 // protocol-relative //host) is refused.
 const SAFE_HREF = /^(https?:\/\/\S+|mailto:\S+|\/(?!\/)\S*)$/i;
 
+// A link address may hold one level of parentheses (".../Vosges_(massif)"). An italic star
+// pair must not touch a letter or digit on the outside, so "10*2 et 3*4" stays plain text.
 const INLINE_TOKEN =
-  /\[([^\]]+)\]\(([^)\s]+)\)|\*\*(?!\s)([^*]+?)(?<!\s)\*\*|\*(?!\s)([^*]+?)(?<!\s)\*/g;
+  /\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)|\*\*(?!\s)([^*]+?)(?<!\s)\*\*|(?<![\p{L}\p{N}*])\*(?!\s)([^*]+?)(?<!\s)\*(?![\p{L}\p{N}*])/gu;
 
 export function parseInline(text: string): Inline[] {
   const inlines: Inline[] = [];

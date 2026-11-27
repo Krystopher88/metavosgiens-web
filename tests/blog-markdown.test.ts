@@ -103,6 +103,28 @@ test("une multiplication avec des étoiles entourées d'espaces reste du texte",
   assert.deepEqual(parseInline("2 * 3 * 4"), [{ type: "text", text: "2 * 3 * 4" }]);
 });
 
+test("des étoiles collées à des chiffres ou des lettres restent du texte", () => {
+  assert.deepEqual(parseInline("de 10*2 et 3*4"), [{ type: "text", text: "de 10*2 et 3*4" }]);
+});
+
+test("un mot entouré d'étoiles reste de l'italique, même devant une ponctuation", () => {
+  assert.deepEqual(parseInline("un *mot*, puis (*autre*)"), [
+    { type: "text", text: "un " },
+    { type: "em", text: "mot" },
+    { type: "text", text: ", puis (" },
+    { type: "em", text: "autre" },
+    { type: "text", text: ")" },
+  ]);
+});
+
+test("une adresse de lien peut contenir des parenthèses", () => {
+  assert.deepEqual(parseInline("voir [la page](https://fr.wikipedia.org/wiki/Vosges_(massif)) ici"), [
+    { type: "text", text: "voir " },
+    { type: "link", text: "la page", href: "https://fr.wikipedia.org/wiki/Vosges_(massif)" },
+    { type: "text", text: " ici" },
+  ]);
+});
+
 test("des lignes consécutives forment un seul paragraphe", () => {
   const blocks = parseBody("première ligne\nseconde ligne");
   assert.equal(blocks.length, 1);

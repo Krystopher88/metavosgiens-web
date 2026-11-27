@@ -24,6 +24,7 @@ type PageMetadataInput = {
   path: string;
   fullTitle?: string;
   image?: PageImage;
+  article?: { publishedTime: string; modifiedTime?: string };
 };
 
 // A page-level `openGraph` replaces the layout's one entirely (Next does not merge
@@ -35,6 +36,7 @@ export function pageMetadata({
   path,
   fullTitle,
   image,
+  article,
 }: PageMetadataInput): Metadata {
   const socialTitle = fullTitle ?? `${title} — ${SITE.name}`;
   const socialImage = image ? { ...OG_IMAGE, ...image } : OG_IMAGE;
@@ -44,7 +46,9 @@ export function pageMetadata({
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...(article
+        ? { type: "article" as const, publishedTime: article.publishedTime, modifiedTime: article.modifiedTime }
+        : { type: "website" as const }),
       locale: "fr_FR",
       siteName: SITE.name,
       url: path,

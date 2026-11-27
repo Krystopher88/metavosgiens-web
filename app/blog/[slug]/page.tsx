@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: article.title,
     description: article.description,
     path: `/blog/${slug}`,
+    article: { publishedTime: article.publishedAt, modifiedTime: article.updatedAt },
     image: article.cover && {
       url: article.cover.src,
       alt: article.cover.alt,
