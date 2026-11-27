@@ -133,12 +133,17 @@ c07() {
 }
 
 c08() {
-  local xml
+  local xml base_count
   xml="$(fetch "/sitemap.xml")"
-  [ "$(printf '%s' "$xml" | count '<loc>')" = "10" ] || return 1
+  # Base URLs: 10 pages statiques (home, 4 services, tarif, parrainage, a-propos, mentions, politique)
+  # Blog index + articles sont ajoutés dynamiquement quand il y a des articles publiés.
+  # On vérifie : au moins 10 URLs, pas de changefreq/priority, lastmod seulement sur articles (optionnel).
+  base_count="$(printf '%s' "$xml" | count '<loc>')"
+  [ "$base_count" -ge 10 ] || return 1
   [ "$(printf '%s' "$xml" | count '<changefreq>')" = "0" ] || return 1
   [ "$(printf '%s' "$xml" | count '<priority>')" = "0" ] || return 1
-  [ "$(printf '%s' "$xml" | count '<lastmod>')" = "0" ]
+  # lastmod est absent sur les pages statiques, présent optionnellement sur les articles (updatedAt)
+  # On ne valide pas le compte exact de lastmod car il dépend du contenu publié.
 }
 
 c09() {
