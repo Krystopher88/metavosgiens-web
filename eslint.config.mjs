@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Git-ignored campaign material (vendored scripts): not part of the site.
+    "marketing/**",
   ]),
 ]);
 
